@@ -18,7 +18,7 @@ import { BruteForceVectorIndex } from '../../src/core/vector/vector-index';
 import type { AppState, Query } from './app-state';
 import type { WorkerResponse } from './protocol';
 import { mountComparison } from './ui/comparison-view';
-import { required } from './ui/dom';
+import { element, required } from './ui/dom';
 import { renderExposure } from './ui/exposure-chart';
 import { renderMetrics } from './ui/metrics-view';
 import { mountSearchForm } from './ui/search-form';
@@ -162,9 +162,9 @@ async function start(): Promise<void> {
 
 const repositoryUrl: unknown = import.meta.env.VITE_REPO_URL;
 if (typeof repositoryUrl === 'string' && repositoryUrl.startsWith('https://')) {
-  const link = required('#repository-link', HTMLAnchorElement);
-  link.href = repositoryUrl;
-  link.hidden = false;
+  const footerLine = required('#repository', HTMLParagraphElement);
+  footerLine.replaceChildren(element('a', { href: repositoryUrl }, 'Source code'));
+  footerLine.hidden = false;
 }
 
 start().catch((error: unknown) => {
