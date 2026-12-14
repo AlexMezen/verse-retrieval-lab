@@ -5,6 +5,7 @@ import type { EmbedRequest, WorkerResponse } from './protocol';
 export interface EmbeddingChannel {
   send(request: EmbedRequest): void;
   listen(onResponse: (response: WorkerResponse) => void, onCrash: () => void): void;
+  close(): void;
 }
 
 interface Pending {
@@ -38,6 +39,11 @@ export class WorkerEmbedder implements Embedder {
       this.pending.set(id, { resolve, reject });
       this.channel.send({ id, texts });
     });
+  }
+
+  close(): void {
+    this.channel.close();
+    this.failAll(new Error('The embedding worker was closed'));
   }
 
   private receive(response: WorkerResponse): void {

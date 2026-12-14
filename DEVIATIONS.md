@@ -32,3 +32,4 @@
 - There is no `retriever.ts`: the vector index does the search.
 - Reference parsing and corpus building live in `src/core/reference` and `src/core/corpus`.
 - Ablation vectors are under `data/ablation`.
+- Not every source file has its own test file. Type-only modules, the zod schemas, the book table (tested through the reference parser) and the DOM code in `web/src/ui` do not.

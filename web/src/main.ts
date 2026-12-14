@@ -59,8 +59,10 @@ function workerChannel(): EmbeddingChannel {
       });
       worker.addEventListener('error', () => {
         onCrash();
-        worker.terminate();
       });
+    },
+    close: () => {
+      worker.terminate();
     },
   };
 }
@@ -116,23 +118,26 @@ async function start(): Promise<void> {
   async function search(text: string): Promise<void> {
     const request = ++latest;
     form.showStatus(embedder ? 'Searching' : 'Loading the model');
-    embedder ??= new WorkerEmbedder(
+    const current = (embedder ??= new WorkerEmbedder(
       embeddingModel.modelId,
       embeddingModel.dimension,
       workerChannel(),
       (loaded, total) => {
         form.showProgress(loaded, total);
       },
-    );
+    ));
     try {
-      const [vector] = await embedder.embed([text]);
+      const [vector] = await current.embed([text]);
       form.hideProgress();
       form.showStatus('Model ready. Your text stays in this browser.');
       if (vector && request === latest) {
         update({ query: { text, vector } });
       }
     } catch (error) {
-      embedder = undefined;
+      current.close();
+      if (embedder === current) {
+        embedder = undefined;
+      }
       form.hideProgress();
       form.showStatus(
         `The model could not be loaded or run. The examples above still work. ${error instanceof Error ? error.message : ''}`,
