@@ -1,0 +1,153 @@
+{
+  "points": [
+    {
+      "lambda": 0,
+      "metrics": {
+        "precision@5": 0.215,
+        "hit@5": 0.7,
+        "intra-list similarity@5": 0.2528,
+        "distinct verse ratio@5": 0.4067,
+        "catalog coverage@5": 0.598,
+        "exposure Gini": 0.6466,
+        "top-1 concentration": 0.0417,
+        "topic coverage@5 (compound)": 0.525
+      }
+    },
+    {
+      "lambda": 0.1,
+      "metrics": {
+        "precision@5": 0.2167,
+        "hit@5": 0.6917,
+        "intra-list similarity@5": 0.253,
+        "distinct verse ratio@5": 0.4117,
+        "catalog coverage@5": 0.6054,
+        "exposure Gini": 0.6416,
+        "top-1 concentration": 0.0417,
+        "topic coverage@5 (compound)": 0.5
+      }
+    },
+    {
+      "lambda": 0.2,
+      "metrics": {
+        "precision@5": 0.22,
+        "hit@5": 0.7,
+        "intra-list similarity@5": 0.2533,
+        "distinct verse ratio@5": 0.4233,
+        "catalog coverage@5": 0.6225,
+        "exposure Gini": 0.6315,
+        "top-1 concentration": 0.0417,
+        "topic coverage@5 (compound)": 0.5
+      }
+    },
+    {
+      "lambda": 0.3,
+      "metrics": {
+        "precision@5": 0.2267,
+        "hit@5": 0.7167,
+        "intra-list similarity@5": 0.2542,
+        "distinct verse ratio@5": 0.4183,
+        "catalog coverage@5": 0.6152,
+        "exposure Gini": 0.6385,
+        "top-1 concentration": 0.0417,
+        "topic coverage@5 (compound)": 0.525
+      }
+    },
+    {
+      "lambda": 0.4,
+      "metrics": {
+        "precision@5": 0.225,
+        "hit@5": 0.7167,
+        "intra-list similarity@5": 0.2577,
+        "distinct verse ratio@5": 0.41,
+        "catalog coverage@5": 0.6029,
+        "exposure Gini": 0.6482,
+        "top-1 concentration": 0.0417,
+        "topic coverage@5 (compound)": 0.5
+      }
+    },
+    {
+      "lambda": 0.5,
+      "metrics": {
+        "precision@5": 0.245,
+        "hit@5": 0.7,
+        "intra-list similarity@5": 0.2679,
+        "distinct verse ratio@5": 0.4017,
+        "catalog coverage@5": 0.5907,
+        "exposure Gini": 0.6552,
+        "top-1 concentration": 0.0417,
+        "topic coverage@5 (compound)": 0.525
+      }
+    },
+    {
+      "lambda": 0.6,
+      "metrics": {
+        "precision@5": 0.2783,
+        "hit@5": 0.7083,
+        "intra-list similarity@5": 0.2874,
+        "distinct verse ratio@5": 0.4,
+        "catalog coverage@5": 0.5882,
+        "exposure Gini": 0.6536,
+        "top-1 concentration": 0.0417,
+        "topic coverage@5 (compound)": 0.55
+      }
+    },
+    {
+      "lambda": 0.7,
+      "metrics": {
+        "precision@5": 0.3167,
+        "hit@5": 0.775,
+        "intra-list similarity@5": 0.3179,
+        "distinct verse ratio@5": 0.3983,
+        "catalog coverage@5": 0.5858,
+        "exposure Gini": 0.6456,
+        "top-1 concentration": 0.0417,
+        "topic coverage@5 (compound)": 0.525
+      }
+    },
+    {
+      "lambda": 0.8,
+      "metrics": {
+        "precision@5": 0.3533,
+        "hit@5": 0.7917,
+        "intra-list similarity@5": 0.3523,
+        "distinct verse ratio@5": 0.3983,
+        "catalog coverage@5": 0.5858,
+        "exposure Gini": 0.6429,
+        "top-1 concentration": 0.0417,
+        "topic coverage@5 (compound)": 0.5
+      }
+    },
+    {
+      "lambda": 0.9,
+      "metrics": {
+        "precision@5": 0.3717,
+        "hit@5": 0.7833,
+        "intra-list similarity@5": 0.3852,
+        "distinct verse ratio@5": 0.4117,
+        "catalog coverage@5": 0.6054,
+        "exposure Gini": 0.6274,
+        "top-1 concentration": 0.0417,
+        "topic coverage@5 (compound)": 0.475
+      }
+    },
+    {
+      "lambda": 1,
+      "metrics": {
+        "precision@5": 0.3733,
+        "hit@5": 0.7833,
+        "intra-list similarity@5": 0.4124,
+        "distinct verse ratio@5": 0.4067,
+        "catalog coverage@5": 0.598,
+        "exposure Gini": 0.6262,
+        "top-1 concentration": 0.0417,
+        "topic coverage@5 (compound)": 0.475
+      }
+    }
+  ],
+  "recommendation": {
+    "lambda": 0.8,
+    "tolerance": 0.03,
+    "baselinePrecision": 0.3733,
+    "line": "Recommended lambda 0.8: intra-list similarity 0.3523 against 0.4124 for cosine, precision@5 0.3533, keeping precision@5 within 0.03 of the cosine baseline (0.3733)."
+  }
+}

@@ -147,3 +147,12 @@ export function renderEvalReport(report: EvalReport): string {
     '',
   ].join('\n');
 }
+
+export function renderSweepCsv(points: Sweep['points']): string {
+  const names = Object.keys(points[0]?.metrics ?? {});
+  return [
+    ['lambda', ...names].join(','),
+    ...points.map((point) => [point.lambda, ...names.map((name) => point.metrics[name])].join(',')),
+    '',
+  ].join('\n');
+}

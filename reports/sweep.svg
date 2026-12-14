@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="sweep-chart" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="Precision at 5 against intra-list similarity for each MMR lambda. Recommended lambda 0.8: intra-list similarity 0.3523 against 0.4124 for cosine, precision@5 0.3533, keeping precision@5 within 0.03 of the cosine baseline (0.3733).">
+<style>
+.sweep-chart text { font: 12px system-ui, sans-serif; fill: #666666; }
+.sweep-chart .label { fill: #191919; }
+.sweep-chart .surface { fill: #ffffff; }
+.sweep-chart .grid { stroke: #e7e7e7; stroke-width: 1; }
+.sweep-chart .floor { stroke: #666666; stroke-width: 1; stroke-dasharray: 4 4; }
+.sweep-chart .path { stroke: #2a78d6; stroke-width: 2; fill: none; }
+.sweep-chart .point { fill: #2a78d6; stroke: #ffffff; stroke-width: 2; }
+.sweep-chart .recommended { fill: none; stroke: #191919; stroke-width: 2; }
+@media (prefers-color-scheme: dark) {
+  .sweep-chart text { fill: #9c9c9c; }
+  .sweep-chart .label { fill: #efefef; }
+  .sweep-chart .surface { fill: #191919; }
+  .sweep-chart .grid { stroke: #303030; }
+  .sweep-chart .floor { stroke: #9c9c9c; }
+  .sweep-chart .path { stroke: #3987e5; }
+  .sweep-chart .point { fill: #3987e5; stroke: #191919; }
+  .sweep-chart .recommended { stroke: #efefef; }
+}</style>
+<rect class="surface" width="640" height="400"/>
+<line class="grid" x1="64.0" x2="64.0" y1="24" y2="340"/><text x="64.0" y="358" text-anchor="middle">0.20</text>
+<line class="grid" x1="173.2" x2="173.2" y1="24" y2="340"/><text x="173.2" y="358" text-anchor="middle">0.25</text>
+<line class="grid" x1="282.4" x2="282.4" y1="24" y2="340"/><text x="282.4" y="358" text-anchor="middle">0.30</text>
+<line class="grid" x1="391.6" x2="391.6" y1="24" y2="340"/><text x="391.6" y="358" text-anchor="middle">0.35</text>
+<line class="grid" x1="500.8" x2="500.8" y1="24" y2="340"/><text x="500.8" y="358" text-anchor="middle">0.40</text>
+<line class="grid" x1="610.0" x2="610.0" y1="24" y2="340"/><text x="610.0" y="358" text-anchor="middle">0.45</text>
+<line class="grid" x1="64" x2="610" y1="340.0" y2="340.0"/><text x="56" y="344.0" text-anchor="end">0.20</text>
+<line class="grid" x1="64" x2="610" y1="261.0" y2="261.0"/><text x="56" y="265.0" text-anchor="end">0.25</text>
+<line class="grid" x1="64" x2="610" y1="182.0" y2="182.0"/><text x="56" y="186.0" text-anchor="end">0.30</text>
+<line class="grid" x1="64" x2="610" y1="103.0" y2="103.0"/><text x="56" y="107.0" text-anchor="end">0.35</text>
+<line class="grid" x1="64" x2="610" y1="24.0" y2="24.0"/><text x="56" y="28.0" text-anchor="end">0.40</text>
+<line class="floor" x1="64" x2="610" y1="113.6" y2="113.6"/>
+<text x="72" y="105.6">lowest precision allowed (baseline minus 0.03)</text>
+<polyline class="path" points="179.3,316.3 179.8,313.6 180.4,308.4 182.4,297.8 190.0,300.5 212.3,268.9 254.9,216.3 321.5,155.6 396.6,97.8 468.5,68.7 527.9,66.2"/>
+<circle class="point" cx="179.3" cy="316.3" r="5"><title>lambda 0: precision@5 0.215, intra-list similarity 0.2528</title></circle><text class="label" x="179.3" y="338.3" text-anchor="middle">λ 0</text>
+<circle class="point" cx="179.8" cy="313.6" r="5"><title>lambda 0.1: precision@5 0.2167, intra-list similarity 0.253</title></circle>
+<circle class="point" cx="180.4" cy="308.4" r="5"><title>lambda 0.2: precision@5 0.22, intra-list similarity 0.2533</title></circle>
+<circle class="point" cx="182.4" cy="297.8" r="5"><title>lambda 0.3: precision@5 0.2267, intra-list similarity 0.2542</title></circle>
+<circle class="point" cx="190.0" cy="300.5" r="5"><title>lambda 0.4: precision@5 0.225, intra-list similarity 0.2577</title></circle>
+<circle class="point" cx="212.3" cy="268.9" r="5"><title>lambda 0.5: precision@5 0.245, intra-list similarity 0.2679</title></circle><text class="label" x="212.3" y="254.9" text-anchor="middle">λ 0.5</text>
+<circle class="point" cx="254.9" cy="216.3" r="5"><title>lambda 0.6: precision@5 0.2783, intra-list similarity 0.2874</title></circle>
+<circle class="point" cx="321.5" cy="155.6" r="5"><title>lambda 0.7: precision@5 0.3167, intra-list similarity 0.3179</title></circle><text class="label" x="321.5" y="141.6" text-anchor="middle">λ 0.7</text>
+<circle class="recommended" cx="396.6" cy="97.8" r="10"/><circle class="point" cx="396.6" cy="97.8" r="5"><title>lambda 0.8: precision@5 0.3533, intra-list similarity 0.3523</title></circle><text class="label" x="396.6" y="83.8" text-anchor="middle">λ 0.8</text>
+<circle class="point" cx="468.5" cy="68.7" r="5"><title>lambda 0.9: precision@5 0.3717, intra-list similarity 0.3852</title></circle>
+<circle class="point" cx="527.9" cy="66.2" r="5"><title>lambda 1: precision@5 0.3733, intra-list similarity 0.4124</title></circle><text class="label" x="527.9" y="52.2" text-anchor="middle">λ 1</text>
+<text x="337" y="384" text-anchor="middle">intra-list similarity@5 (further left is more varied)</text>
+<text transform="translate(16 182) rotate(-90)" text-anchor="middle">precision@5</text>
+</svg>

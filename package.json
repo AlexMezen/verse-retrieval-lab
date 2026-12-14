@@ -12,11 +12,12 @@
     "format": "prettier --write .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run --coverage",
-    "verify": "npm run lint && npm run typecheck && npm run test && npm run eval -- --check",
+    "verify": "npm run lint && npm run typecheck && npm run test && npm run eval -- --check && npm run sweep -- --check",
     "corpus": "tsx scripts/build-corpus.ts",
     "embed": "tsx scripts/build-embeddings.ts",
     "query": "tsx scripts/query.ts",
-    "eval": "tsx scripts/run-eval.ts"
+    "eval": "tsx scripts/run-eval.ts",
+    "sweep": "tsx scripts/run-sweep.ts"
   },
   "dependencies": {
     "@huggingface/transformers": "4.3.2",

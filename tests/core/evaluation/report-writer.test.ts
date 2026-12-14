@@ -4,6 +4,7 @@ import {
   findings,
   metricTable,
   renderEvalReport,
+  renderSweepCsv,
 } from '../../../src/core/evaluation/report-writer';
 
 const counts = (id: string, count: number) => [{ id, reference: `ref ${id}`, count }];
@@ -83,5 +84,13 @@ describe('report writer', () => {
     expect(markdown).toContain('- Commit: abc1234');
     expect(markdown).toContain('- Model: model at 0123456789ab, q8');
     expect(markdown).toContain('Use 0.5.');
+  });
+});
+
+describe('renderSweepCsv', () => {
+  it('writes one row per lambda with metric names as columns', () => {
+    expect(renderSweepCsv([{ lambda: 0.5, metrics: { a: 1, b: 2 } }])).toBe(
+      'lambda,a,b\n0.5,1,2\n',
+    );
   });
 });
