@@ -1,0 +1,8 @@
+dist/
+coverage/
+data/
+reports/
+PLAN.md
+package-lock.json
+.npm-cache/
+.cache/
