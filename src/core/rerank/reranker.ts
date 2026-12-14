@@ -1,5 +1,6 @@
 import type { VectorIndex } from '../../domain/ports';
 import type { RankedCandidate, Scored } from '../../domain/types';
+import { byScoreThenId } from '../ordering';
 import { dot } from '../vector/similarity';
 
 export interface RerankRequest {
@@ -12,6 +13,13 @@ export interface RerankRequest {
 export interface Reranker {
   readonly name: string;
   rerank(request: RerankRequest): readonly RankedCandidate[];
+}
+
+export function uniqueByRelevance(candidates: readonly Scored[]): readonly Scored[] {
+  const seen = new Set<string>();
+  return [...candidates]
+    .sort(byScoreThenId)
+    .filter(({ id }) => !seen.has(id) && seen.add(id).size > 0);
 }
 
 export function redundancyAgainst(
