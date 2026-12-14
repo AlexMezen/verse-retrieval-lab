@@ -1,4 +1,5 @@
 import type { Verse, VerseMeaning } from '../../domain/types';
+import { compareIds } from '../ordering';
 import { parseReference, toOsis } from '../reference/reference';
 import type { BibleText } from './bible-text';
 
@@ -20,8 +21,6 @@ export interface CorpusSources {
 }
 
 export const topicSlug = (topic: string): string => topic.trim().toLowerCase().replace(/\s+/g, '-');
-
-export const compareIds = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
 
 export function buildCorpus({ topicRows, meaningRows, bibles }: CorpusSources): readonly Verse[] {
   const meanings = new Map<string, VerseMeaning>(

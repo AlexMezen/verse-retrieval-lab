@@ -52,3 +52,15 @@ export const examplesSchema = z
   .min(1);
 
 export type Example = z.infer<typeof examplesSchema>[number];
+
+export const retrievalConfigSchema = z
+  .strictObject({
+    candidatePoolSize: z.number().int().positive(),
+    resultSize: z.number().int().positive(),
+    lambda: z.number().min(0).max(1),
+  })
+  .refine((config) => config.resultSize <= config.candidatePoolSize, {
+    error: 'resultSize must not exceed candidatePoolSize',
+  });
+
+export type RetrievalConfig = z.infer<typeof retrievalConfigSchema>;

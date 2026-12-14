@@ -32,3 +32,7 @@ export class InvalidDataError extends Error {
 export class ModelMismatchError extends Error {
   override readonly name = 'ModelMismatchError';
 }
+
+export class InvalidConfigError extends Error {
+  override readonly name = 'InvalidConfigError';
+}
