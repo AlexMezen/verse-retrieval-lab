@@ -65,3 +65,38 @@ export const retrievalConfigSchema = z
   });
 
 export type RetrievalConfig = z.infer<typeof retrievalConfigSchema>;
+
+const metricValues = z.record(nonEmpty, z.number());
+
+const verseCounts = z.array(z.object({ id: nonEmpty, reference: nonEmpty, count: z.number() }));
+
+export const evalReportSchema = z.object({
+  header: z.object({
+    commit: nonEmpty,
+    corpusSize: z.number(),
+    evalSize: z.number(),
+    modelId: nonEmpty,
+    revision: nonEmpty,
+    dtype: nonEmpty,
+    candidatePoolSize: z.number(),
+    resultSize: z.number(),
+  }),
+  watched: z.object({ id: nonEmpty, reference: nonEmpty }),
+  strategies: z.array(
+    z.object({
+      label: nonEmpty,
+      metrics: metricValues,
+      mostReturned: verseCounts,
+      mostFrequentTopOne: verseCounts,
+    }),
+  ),
+  sweep: z.object({
+    points: z.array(z.object({ lambda: z.number(), metrics: metricValues })),
+    recommendation: z.object({
+      lambda: z.number().nullable(),
+      tolerance: z.number(),
+      baselinePrecision: z.number(),
+      line: nonEmpty,
+    }),
+  }),
+});

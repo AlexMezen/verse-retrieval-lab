@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="Compare plain cosine retrieval with MMR re-ranking on Bible verses, with measured results."
+    />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/styles.css" />
+    <title>verse-retrieval-lab</title>
+  </head>
+  <body>
+    <header>
+      <h1>verse-retrieval-lab</h1>
+      <p>
+        Describe a situation and compare two ways of picking five verses: plain cosine similarity,
+        and Maximal Marginal Relevance (MMR), which pushes down verses that resemble the ones
+        already picked. Independent project, not affiliated with Holy Algorithm.
+      </p>
+    </header>
+    <main>
+      <p id="load-error" role="alert" hidden></p>
+
+      <section aria-labelledby="search-heading">
+        <h2 id="search-heading">Situation</h2>
+        <div id="examples" class="chips" role="group" aria-label="Examples"></div>
+        <form id="search-form">
+          <label for="query">Describe it in your own words</label>
+          <div class="search-row">
+            <input id="query" type="text" maxlength="300" autocomplete="off" />
+            <button type="submit">Find verses</button>
+          </div>
+        </form>
+        <p class="hint">
+          The examples work at once. Searching your own text downloads a model of about 23 MB and a
+          WebAssembly runtime of up to 27 MB the first time. The browser caches them.
+        </p>
+        <progress id="model-progress" aria-label="Model download" hidden></progress>
+        <p id="model-status" role="status"></p>
+      </section>
+
+      <section aria-labelledby="results-heading">
+        <h2 id="results-heading">Comparison</h2>
+        <div class="controls">
+          <div class="slider">
+            <label for="lambda"
+              >MMR lambda <output id="lambda-value" for="lambda">0.7</output></label
+            >
+            <input
+              id="lambda"
+              type="range"
+              min="0"
+              max="1"
+              step="0.05"
+              value="0.7"
+              aria-describedby="lambda-hint"
+            />
+            <span id="lambda-hint" class="hint">1 is pure relevance, 0 is pure variety</span>
+          </div>
+          <fieldset>
+            <legend>Translation</legend>
+            <label><input type="radio" name="translation" value="bsb" checked /> BSB</label>
+            <label><input type="radio" name="translation" value="kjv" /> KJV</label>
+          </fieldset>
+        </div>
+        <p id="results-query" role="status"></p>
+        <div class="columns">
+          <section aria-labelledby="cosine-heading">
+            <h3 id="cosine-heading">Cosine only</h3>
+            <div id="cosine-results"></div>
+          </section>
+          <section aria-labelledby="mmr-heading">
+            <h3 id="mmr-heading">MMR</h3>
+            <div id="mmr-results"></div>
+          </section>
+        </div>
+      </section>
+
+      <section aria-labelledby="metrics-heading">
+        <h2 id="metrics-heading">Measured results</h2>
+        <p id="metrics-note"></p>
+        <div
+          id="strategy-table"
+          class="scroll"
+          tabindex="0"
+          role="region"
+          aria-label="Strategy metrics"
+        ></div>
+        <div id="sweep-chart" class="chart"></div>
+        <p id="recommendation"></p>
+      </section>
+
+      <section aria-labelledby="exposure-heading">
+        <h2 id="exposure-heading">Which verses come back most often</h2>
+        <p>Number of evaluation situations that had the verse in their top five.</p>
+        <ul id="exposure-legend" class="legend"></ul>
+        <ul id="exposure-chart" class="exposure"></ul>
+      </section>
+    </main>
+    <footer>
+      <p>
+        Topic data: Holy Algorithm Bible Topic Index, CC BY 4.0,
+        <a href="https://holyalgorithm.app/data">https://holyalgorithm.app/data</a>
+      </p>
+      <p>
+        Bible text: Berean Standard Bible (public domain) and King James Version (public domain
+        outside the United Kingdom).
+      </p>
+      <p>Independent project, not affiliated with Holy Algorithm.</p>
+      <p><a id="repository-link" href="https://github.com" hidden>Source code</a></p>
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
