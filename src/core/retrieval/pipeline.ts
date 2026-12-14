@@ -1,6 +1,7 @@
 import type { RetrievalConfig } from '../../config/schema';
 import type { CorpusRepository, Embedder, VectorIndex } from '../../domain/ports';
-import type { RetrievalResult } from '../../domain/types';
+import { type RetrievalResult, translationIds } from '../../domain/types';
+import { assertFaithful } from '../faithfulness/faithfulness-guard';
 import { hydrate } from '../faithfulness/verse-hydrator';
 import type { Reranker } from '../rerank/reranker';
 
@@ -21,13 +22,26 @@ export class VectorPipeline {
   runWithVector(query: string, vector: Float32Array): RetrievalResult {
     const { index, corpus, reranker, config } = this.ranking;
     const candidates = index.search(vector, config.candidatePoolSize);
+    const bestRelevance = candidates[0]?.score ?? 0;
+    if (bestRelevance < config.minRelevance) {
+      return { kind: 'no-confident-match', query, strategy: reranker.name, bestRelevance };
+    }
     const ranked = reranker.rerank({
       query: vector,
       candidates,
       index,
       limit: config.resultSize,
     });
-    return { kind: 'matches', query, strategy: reranker.name, items: hydrate(ranked, corpus) };
+    const result = {
+      kind: 'matches',
+      query,
+      strategy: reranker.name,
+      items: hydrate(ranked, corpus),
+    } as const;
+    for (const translation of translationIds) {
+      assertFaithful(result.items, corpus, translation);
+    }
+    return result;
   }
 }
 

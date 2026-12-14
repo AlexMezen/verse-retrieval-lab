@@ -18,7 +18,7 @@ async function buildPipeline() {
     index,
     corpus: corpusOf(...Object.keys(documents)),
     reranker: new IdentityReranker(),
-    config: { candidatePoolSize: 3, resultSize: 2, lambda: 0.7 },
+    config: { candidatePoolSize: 3, resultSize: 2, lambda: 0.7, minRelevance: 0.1 },
   });
 }
 
@@ -26,9 +26,23 @@ describe('RetrievalPipeline', () => {
   it('returns hydrated verses for a query', async () => {
     const result = await (await buildPipeline()).run('I fear');
 
+    if (result.kind !== 'matches') {
+      throw new Error('expected matches');
+    }
     expect(result.strategy).toBe('cosine');
     expect(result.items).toHaveLength(2);
     expect(result.items[0]?.verse.id).toBe('fear');
+  });
+
+  it('returns a typed no-confident-match result below the threshold', async () => {
+    const result = await (await buildPipeline()).run('zzz qqq');
+
+    expect(result).toEqual({
+      kind: 'no-confident-match',
+      query: 'zzz qqq',
+      strategy: 'cosine',
+      bestRelevance: 0,
+    });
   });
 
   it('gives the same answer for a precomputed vector', async () => {

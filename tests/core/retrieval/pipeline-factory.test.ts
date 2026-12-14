@@ -5,13 +5,13 @@ import { createPipeline } from '../../../src/core/retrieval/pipeline-factory';
 import { InvalidConfigError } from '../../../src/domain/errors';
 import { corpusOf, indexOf } from '../../support/fixtures';
 
-const build = (config: { candidatePoolSize: number; resultSize: number; lambda: number }) => () =>
+const build = (size: { candidatePoolSize: number; resultSize: number; lambda: number }) => () =>
   createPipeline({
     embedder: new FakeEmbedder(),
     index: indexOf({ a: [1] }),
     corpus: corpusOf('a'),
     reranker: new IdentityReranker(),
-    config,
+    config: { ...size, minRelevance: 0 },
   });
 
 describe('createPipeline', () => {

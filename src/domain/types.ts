@@ -1,4 +1,6 @@
-export type TranslationId = 'bsb' | 'kjv';
+export const translationIds = ['bsb', 'kjv'] as const;
+
+export type TranslationId = (typeof translationIds)[number];
 
 export interface VerseMeaning {
   readonly explanation: string;
@@ -39,4 +41,11 @@ export interface Matches {
   readonly items: readonly RankedVerse[];
 }
 
-export type RetrievalResult = Matches;
+export interface NoConfidentMatch {
+  readonly kind: 'no-confident-match';
+  readonly query: string;
+  readonly strategy: string;
+  readonly bestRelevance: number;
+}
+
+export type RetrievalResult = Matches | NoConfidentMatch;

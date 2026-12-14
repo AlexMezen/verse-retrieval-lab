@@ -25,6 +25,14 @@ export class MissingTextError extends Error {
   }
 }
 
+export class UnfaithfulTextError extends Error {
+  override readonly name = 'UnfaithfulTextError';
+
+  constructor(readonly id: string) {
+    super(`Text shown for ${id} differs from the corpus`);
+  }
+}
+
 export class InvalidDataError extends Error {
   override readonly name = 'InvalidDataError';
 }

@@ -45,8 +45,9 @@ export function evaluate(
     if (!vector) {
       throw new InvalidDataError(`No stored vector for eval case ${evalCase.id}`);
     }
-    const { items } = pipeline.runWithVector(evalCase.query, vector);
-    return { evalCase, verses: items.map((item) => item.verse) };
+    const result = pipeline.runWithVector(evalCase.query, vector);
+    const verses = result.kind === 'matches' ? result.items.map((item) => item.verse) : [];
+    return { evalCase, verses };
   });
   const lists = runs.map((run) => run.verses.map((verse) => verse.id));
   const value = (metric: RegisteredMetric): number =>

@@ -58,6 +58,7 @@ export const retrievalConfigSchema = z
     candidatePoolSize: z.number().int().positive(),
     resultSize: z.number().int().positive(),
     lambda: z.number().min(0).max(1),
+    minRelevance: z.number().min(-1).max(1),
   })
   .refine((config) => config.resultSize <= config.candidatePoolSize, {
     error: 'resultSize must not exceed candidatePoolSize',

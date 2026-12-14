@@ -16,3 +16,7 @@ export interface VectorIndex {
   search(query: Float32Array, limit: number): readonly Scored[];
   vectorOf(id: string): Float32Array;
 }
+
+export interface VerseSelector {
+  select(query: string, candidates: readonly Verse[]): Promise<readonly string[]>;
+}

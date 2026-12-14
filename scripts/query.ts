@@ -49,6 +49,12 @@ const embedder = await loadNodeEmbedder();
 
 function print(result: RetrievalResult): void {
   console.log(`\n=== ${result.strategy}: "${result.query}"`);
+  if (result.kind === 'no-confident-match') {
+    console.log(
+      `\nNo confident match. The closest verse scores ${result.bestRelevance.toFixed(3)}, below ${defaultRetrievalConfig.minRelevance}.`,
+    );
+    return;
+  }
   for (const { rank, verse, relevance, redundancy } of result.items) {
     console.log(
       `\n${rank}. ${verse.reference}  relevance ${relevance.toFixed(3)}  redundancy ${redundancy.toFixed(3)}  [${verse.topics.join(', ')}]`,

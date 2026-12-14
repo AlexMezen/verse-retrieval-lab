@@ -8,7 +8,7 @@ import { BruteForceVectorIndex } from '../../src/core/vector/vector-index';
 import { readText } from './files';
 import { loadCorpus, loadVectors } from './load';
 
-export const evaluationConfig = { ...defaultRetrievalConfig };
+export const evaluationConfig = { ...defaultRetrievalConfig, minRelevance: -1 };
 
 export function parseEvaluationArgs(): { tolerance: number; mode: 'write' | 'check' } {
   const { values } = parseArgs({
