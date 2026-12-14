@@ -1,11 +1,24 @@
-import { retrievalConfigSchema } from '../../config/schema';
+import { type RetrievalConfig, retrievalConfigSchema } from '../../config/schema';
 import { InvalidConfigError } from '../../domain/errors';
-import { type PipelineDependencies, RetrievalPipeline } from './pipeline';
+import {
+  type PipelineDependencies,
+  type RankingDependencies,
+  RetrievalPipeline,
+  VectorPipeline,
+} from './pipeline';
 
-export function createPipeline(dependencies: PipelineDependencies): RetrievalPipeline {
-  const config = retrievalConfigSchema.safeParse(dependencies.config);
+function validConfig(candidate: RetrievalConfig): RetrievalConfig {
+  const config = retrievalConfigSchema.safeParse(candidate);
   if (!config.success) {
     throw new InvalidConfigError(config.error.issues.map((issue) => issue.message).join('; '));
   }
-  return new RetrievalPipeline({ ...dependencies, config: config.data });
+  return config.data;
+}
+
+export function createPipeline(dependencies: PipelineDependencies): RetrievalPipeline {
+  return new RetrievalPipeline({ ...dependencies, config: validConfig(dependencies.config) });
+}
+
+export function createVectorPipeline(dependencies: RankingDependencies): VectorPipeline {
+  return new VectorPipeline({ ...dependencies, config: validConfig(dependencies.config) });
 }
