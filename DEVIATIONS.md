@@ -1,4 +1,4 @@
-# Deviations from PLAN.md
+# Deviations from the original plan
 
 ## Data
 
