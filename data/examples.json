@@ -1,0 +1,14 @@
+[
+  {
+    "id": "job-interview",
+    "label": "Job interview",
+    "query": "I have a job interview tomorrow and I can't stop worrying"
+  },
+  { "id": "surgery", "label": "Surgery", "query": "I am scared about my surgery next week" },
+  { "id": "dad-died", "label": "My dad died last week", "query": "my dad died last week" },
+  {
+    "id": "hospital-anger",
+    "label": "Hospital and anger",
+    "query": "my mom is in the hospital and I am angry at God"
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "modelId": "Xenova/all-MiniLM-L6-v2",
+  "revision": "751bff37182d3f1213fa05d7196b954e230abad9",
+  "dtype": "q8",
+  "dimension": 384,
+  "count": 4,
+  "composer": "query",
+  "idOrder": [
+    "job-interview",
+    "surgery",
+    "dad-died",
+    "hospital-anger"
+  ],
+  "sha256": "7241541d9c1372a64fc42c815b66ff95b5e7422d20578da3e031c9c25bffb808",
+  "libraryVersion": "4.3.2"
+}

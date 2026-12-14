@@ -36,3 +36,11 @@ The index has 510 topic rows that point to 408 distinct passages.
 ## How verse text is processed
 
 `scripts/build-corpus.ts` keeps the wording as published. For the KJV it removes paragraph marks and the square brackets that mark italic words. A range such as Philippians 4:6-7 becomes one passage with the verses joined by a space. Psalm titles that the source files include in verse 1 stay there.
+
+## Embedding model
+
+- Model: https://huggingface.co/Xenova/all-MiniLM-L6-v2 at revision `751bff37182d3f1213fa05d7196b954e230abad9`
+- Licence: Apache 2.0
+- File used: `onnx/model_quantized.onnx` (`q8`, about 23 MB). It is not committed. `npm run embed` downloads it to `.cache/models`, and the demo downloads it in the browser.
+
+The vectors under `data/` were produced from the files above with `npm run embed`. Each `*.meta.json` records the model, dtype, library version, row order and the sha256 of its binary.

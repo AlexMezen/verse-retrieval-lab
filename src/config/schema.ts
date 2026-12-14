@@ -20,3 +20,35 @@ export const verseSchema = z.object({
 });
 
 export const corpusSchema = z.array(verseSchema).min(1);
+
+export const vectorMetaSchema = z.object({
+  modelId: nonEmpty,
+  revision: nonEmpty,
+  dtype: nonEmpty,
+  dimension: z.number().int().positive(),
+  count: z.number().int().positive(),
+  composer: z.enum(['textOnly', 'textAndMeaning', 'query']),
+  idOrder: z.array(nonEmpty).min(1),
+  sha256: nonEmpty,
+  libraryVersion: nonEmpty,
+});
+
+export type VectorMeta = z.infer<typeof vectorMetaSchema>;
+
+export const evalCaseSchema = z
+  .strictObject({
+    id: nonEmpty,
+    query: nonEmpty,
+    topics: z.array(nonEmpty).min(1),
+    kind: z.enum(['single', 'compound']),
+    style: z.enum(['direct', 'indirect', 'emotional']),
+  })
+  .refine((entry) => entry.kind === 'single' || entry.topics.length > 1, {
+    error: 'A compound case needs at least two topics',
+  });
+
+export const examplesSchema = z
+  .array(z.strictObject({ id: nonEmpty, label: nonEmpty, query: nonEmpty }))
+  .min(1);
+
+export type Example = z.infer<typeof examplesSchema>[number];

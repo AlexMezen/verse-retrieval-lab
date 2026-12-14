@@ -28,3 +28,7 @@ export class MissingTextError extends Error {
 export class InvalidDataError extends Error {
   override readonly name = 'InvalidDataError';
 }
+
+export class ModelMismatchError extends Error {
+  override readonly name = 'ModelMismatchError';
+}
