@@ -1,6 +1,6 @@
 # verse-retrieval-lab
 
-This is a small retrieval experiment over the verses in the Holy Algorithm Bible Topic Index. You describe a situation, and it picks five passages in two ways: by cosine similarity alone, and by cosine similarity followed by Maximal Marginal Relevance (MMR) re-ranking. An evaluation harness measures both, and the text shown always comes from the corpus by verse ID. The demo runs locally with `npm run dev`, and `npm run build` produces a static site. The short version of the result: MMR makes each list of five less repetitive, costs some precision, and does nothing for the spread of verses across different questions.
+This is a small retrieval experiment over the verses in the Holy Algorithm Bible Topic Index. You describe a situation, and it picks five passages in two ways: by cosine similarity alone, and by cosine similarity followed by Maximal Marginal Relevance (MMR) re-ranking. An evaluation harness measures both, and the text shown always comes from the corpus by verse ID. You can try the demo at https://alexmezen.github.io/verse-retrieval-lab/ or run it locally with `npm run dev`. The short version of the result: MMR makes each list of five less repetitive, costs some precision, and does nothing for the spread of verses across different questions.
 
 It is an independent project. It is not affiliated with or endorsed by Holy Algorithm.
 

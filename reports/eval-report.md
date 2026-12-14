@@ -4,7 +4,7 @@
 - Eval set: 120 situations
 - Model: Xenova/all-MiniLM-L6-v2 at 751bff37182d, q8
 - Candidate pool: 30, results per query: 5
-- Commit: 02fb813
+- Commit: 35870a1
 
 A verse counts as accepted when the topic index lists it under one of the topics expected for the situation. These are weak labels.
 

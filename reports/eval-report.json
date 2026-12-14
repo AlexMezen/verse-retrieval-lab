@@ -1,6 +1,6 @@
 {
   "header": {
-    "commit": "02fb813",
+    "commit": "35870a1",
     "corpusSize": 408,
     "evalSize": 120,
     "modelId": "Xenova/all-MiniLM-L6-v2",

@@ -23,7 +23,8 @@
 
 ## Web demo
 
-- The footer link to the source code appears only when `VITE_REPO_URL` is set, because no remote exists yet.
+- The plan excluded deployment. I added a GitHub Pages workflow after the milestones were finished.
+- The footer link to the source code appears only when `VITE_REPO_URL` is set. The Pages workflow sets it.
 - The ONNX Runtime WebAssembly files are bundled with the site, because Transformers.js would otherwise load them from a public CDN. This adds about 27 MB to `dist/` and to the first free-text search.
 - On first load Transformers.js requests `config.json` from the model's `main` branch once, in addition to the pinned revision. The weights and tokenizer come from the pinned revision.
 
